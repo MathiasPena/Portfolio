@@ -7,7 +7,7 @@ I’m a developer with experience in various programming languages and technolog
 
 ## 📂 Portfolio Structure
 This portfolio is organized into sections to make navigation easy:
-
+ 
 ### ✨ Projects
 Each project is displayed as a card that includes:
 - A **brief description** of the project.
