@@ -16,6 +16,13 @@ const abs = (path: string) => new URL(base + path, Astro.site).href;
 const og = await getImage({ src: poster, format: 'jpg', width: 1200 });
 const email = 'mathiaspenaheredia@gmail.com';
 const uses = ['0-4', '0,3'];
+// los colores significan lo mismo en todo el sitio: los de las áreas de "What I do"
+const [GREEN, AMBER, RED, BLUE, PURPLE] = lines.map(([, c]) => c);
+const stepColors = [GREEN, AMBER, RED, BLUE, PURPLE, GREEN];
+const stopColors = [GREEN, AMBER, PURPLE, PURPLE, RED, GREEN, BLUE];
+const courseColors = [RED, RED, RED, GREEN, GREEN, AMBER, BLUE];
+const sides = [['back', GREEN], ['box', BLUE], ['chart', PURPLE], ['phone', AMBER]];
+const toolColor = (slug: string) => lines.find(([, , tech]) => tech.some(([s]) => s === slug))?.[1] ?? (slug === 'scikitlearn' ? PURPLE : GREEN);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -97,7 +104,7 @@ const uses = ['0-4', '0,3'];
 
         <section id="process">
           <div class="left"><h2>{t.process.title}</h2><p>{t.process.lead}</p></div>
-          <ol class="steps">{t.process.steps.map(([icon, name, text], i) => <li><h3 data-st="0-4" data-only="rail"><Icon name={icon} size={22} /><span>{i + 1}. {name}</span></h3><p>{text}</p></li>)}</ol>
+          <ol class="steps">{t.process.steps.map(([icon, name, text], i) => <li style={`--c:${stepColors[i]}`}><h3 data-st="0-4" data-only="rail"><span class="stop"><Icon name={icon} size={26} /></span><span>{i + 1}. {name}</span></h3><p>{text}</p></li>)}</ol>
           <div class="turn" data-to="right" data-steps></div>
         </section>
 
@@ -106,11 +113,11 @@ const uses = ['0-4', '0,3'];
           <h3 class="big" data-st="0-4">{t.usm.title}</h3>
           <p class="lead">{t.usm.lead}</p>
           <nav class="stops" aria-label={t.usm.stopsLabel}>
-            <ul>{t.usm.stops.map(({ icon, name }, i) => <li><a href={`#usm-${i}`} aria-current={i === 0 ? 'true' : undefined}><span><Icon name={icon} size={22} /></span>{name}</a></li>)}</ul>
+            <ul>{t.usm.stops.map(({ icon, name }, i) => <li style={`--c:${stopColors[i]}`}><a href={`#usm-${i}`} aria-current={i === 0 ? 'true' : undefined}><span><Icon name={icon} size={22} /></span>{name}</a></li>)}</ul>
           </nav>
           <div class="track">
             {t.usm.stops.map(({ img, video, time, title, text, facts }, i) => (
-              <article id={`usm-${i}`}>
+              <article id={`usm-${i}`} style={`--c:${stopColors[i]}`}>
                 {/* el video se baja recién al tocarlo: hasta entonces es una imagen */}
                 {video
                   ? <a class="play" href={`${base}${video}.webm`} aria-label={`${t.usm.play}: ${title}, ${time}`}><Image src={img} alt="" width={1200} loading="lazy" /><span><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z" /></svg>{t.usm.play}, {time}</span></a>
@@ -120,7 +127,7 @@ const uses = ['0-4', '0,3'];
             ))}
           </div>
           <h3 class="sub">{t.usm.archTitle}</h3>
-          <ul class="tools">{usmTools.map(([slug, name]) => <li><Logo slug={slug} size={20} />{name}</li>)}</ul>
+          <ul class="tools">{usmTools.map(([slug, name]) => <li style={`--c:${toolColor(slug)}`}><Logo slug={slug} size={20} />{name}</li>)}</ul>
           <p class="soft">{t.usm.demo}</p>
         </section>
 
@@ -128,12 +135,12 @@ const uses = ['0-4', '0,3'];
         <section id="education" class="left">
           <h2>{t.edu.title}</h2>
           {t.edu.line.map(([name, place, text], i) => (
-            <article><h3 class="big" data-st={i ? '0-2' : '0-4'}>{name}</h3><p class="soft">{place}</p><p>{text}</p></article>
+            <article><h3 class="big" data-st={i ? '0-2' : '0-4'}>{name}</h3><div class:list={['bands', i && 'three']}></div><p class="soft">{place}</p><p>{text}</p></article>
           ))}
           <h3 class="sub">{t.edu.coursesTitle}</h3>
-          <ul class="courses">{t.edu.courses.map(([slug, by, name]) => <li><Logo slug={slug} size={26} /><div><strong>{name}</strong><span>{by}</span></div></li>)}</ul>
+          <ul class="courses">{t.edu.courses.map(([slug, by, name], i) => <li style={`--c:${courseColors[i]}`}><Logo slug={slug} size={26} /><div><strong>{name}</strong><span>{by}</span></div></li>)}</ul>
           <h3 class="sub">{t.edu.sideTitle}</h3>
-          <ul class="side">{t.edu.side.map(([name, text, stack, href]) => <li><a href={href}>{name}</a><p>{text}</p><span class="soft">{stack}</span></li>)}</ul>
+          <ul class="side">{t.edu.side.map(([name, text, stack, href], i) => <li style={`--c:${sides[i][1]}`}><span class="stop"><Icon name={sides[i][0]} size={26} /></span><div><a href={href}>{name}</a><p>{text}</p><span class="soft">{stack}</span></div></li>)}</ul>
         </section>
       </div>
 

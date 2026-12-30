@@ -278,7 +278,6 @@ track.addEventListener('scroll', () => {
   if (i === at) return;
   links[at].removeAttribute('aria-current');
   links[(at = i)].setAttribute('aria-current', 'true');
-  stops.style.setProperty('--at', String(i));
   const li = links[i].parentElement!;
   stops.scrollTo({ left: li.offsetLeft - (stops.clientWidth - li.clientWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
   track.querySelectorAll('video').forEach((v) => v.pause());
