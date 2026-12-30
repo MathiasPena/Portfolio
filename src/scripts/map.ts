@@ -298,6 +298,15 @@ copy.addEventListener('click', async () => {
   copy.textContent = $('[role=status]').textContent = copy.dataset.done!;
   setTimeout(() => { copy.textContent = label; }, 2000);
 });
+// hasta qué sección llega cada visita, una vez por sección; si bloquean GoatCounter no pasa nada
+const seen = new IntersectionObserver((es) => es.forEach((e) => {
+  const gc = (window as any).goatcounter;
+  if (!e.isIntersecting || !gc?.count) return;
+  seen.unobserve(e.target);
+  gc.count({ path: `section-${e.target.id}`, title: `Llegó a ${e.target.id}`, event: true });
+}), { rootMargin: '-45% 0px -45% 0px' });
+for (const id of ['work', 'process', 'usm', 'education', 'contact']) seen.observe(document.getElementById(id)!);
+
 addEventListener('pointermove', (e) => { mouse = e.pointerType === 'mouse' ? [e.clientX - O, e.clientY] : null; }, { passive: true });
 document.documentElement.addEventListener('pointerleave', () => { mouse = null; });
 

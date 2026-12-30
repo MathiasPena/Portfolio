@@ -23,6 +23,8 @@ const stepColors = [GREEN, AMBER, RED, BLUE, PURPLE, GREEN];
 const stopColors = [GREEN, AMBER, PURPLE, PURPLE, RED, GREEN, BLUE];
 const courseColors = [RED, RED, RED, GREEN, GREEN, AMBER, BLUE];
 const sideColors = [GREEN, PURPLE, RED, BLUE, AMBER];
+// lo que se mide en GoatCounter: sin cookies ni datos de la persona
+const ev = (name: string, title: string) => ({ 'data-goatcounter-click': name, 'data-goatcounter-title': title });
 const toolColor = (slug: string) => lines.find(([, , tech]) => tech.some(([s]) => s === slug))?.[1] ?? (slug === 'scikitlearn' ? PURPLE : GREEN);
 ---
 <!doctype html>
@@ -52,7 +54,7 @@ const toolColor = (slug: string) => lines.find(([, , tech]) => tech.some(([s]) =
         <nav class="lang" aria-label={t.langs}>
           {(['en', 'es'] as const).map((l) => l === lang
             ? <span aria-current="true">{l.toUpperCase()}</span>
-            : <a href={base + t.other.path} hreflang={l} lang={l} title={t.other.label} aria-label={`${l.toUpperCase()}, ${t.other.label}`}>{l.toUpperCase()}</a>)}
+            : <a href={base + t.other.path} {...ev(`lang-${l}`, `Cambió el idioma a ${l}`)} hreflang={l} lang={l} title={t.other.label} aria-label={`${l.toUpperCase()}, ${t.other.label}`}>{l.toUpperCase()}</a>)}
         </nav>
         <div class="intro">
           <h1>Mathias Pena</h1>
@@ -60,10 +62,10 @@ const toolColor = (slug: string) => lines.find(([, , tech]) => tech.some(([s]) =
           <p>{t.hero.text}</p>
           <p class="soft">{t.hero.place}</p>
           <ul class="links">
-            <li><a href={base + t.hero.cvFile} download><Icon name="cv" size={18} />CV</a></li>
-            <li><a href={`mailto:${email}`}><Icon name="kind3" size={18} />Email</a></li>
-            <li><a href="https://linkedin.com/in/mathp/"><Logo slug="linkedin" size={18} />LinkedIn</a></li>
-            <li><a href="https://github.com/MathiasPena"><Logo slug="github" size={18} />GitHub</a></li>
+            <li><a href={base + t.hero.cvFile} {...ev(`cv-${lang}`, `Descargó el CV (${lang})`)} download><Icon name="cv" size={18} />CV</a></li>
+            <li><a href={`mailto:${email}`} {...ev('email', 'Tocó el email')}><Icon name="kind3" size={18} />Email</a></li>
+            <li><a href="https://linkedin.com/in/mathp/" {...ev('linkedin', 'Fue a LinkedIn')}><Logo slug="linkedin" size={18} />LinkedIn</a></li>
+            <li><a href="https://github.com/MathiasPena" {...ev('github', 'Fue a GitHub')}><Logo slug="github" size={18} />GitHub</a></li>
           </ul>
           <a class="go" href="#work">{t.hero.go}</a>
         </div>
@@ -125,7 +127,7 @@ const toolColor = (slug: string) => lines.find(([, , tech]) => tech.some(([s]) =
               <article id={`usm-${i}`} style={`--c:${stopColors[i]}`}>
                 {/* el video se baja recién al tocarlo: hasta entonces es una imagen */}
                 {video
-                  ? <a class="play" href={`${base}${video}.webm`} aria-label={`${t.usm.play}: ${title}, ${time}`}><Image src={img} alt="" width={1200} loading="lazy" /><span><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z" /></svg>{t.usm.play}, {time}</span></a>
+                  ? <a class="play" href={`${base}${video}.webm`} {...ev(`video-${video}`, `Miró el video ${video}`)} aria-label={`${t.usm.play}: ${title}, ${time}`}><Image src={img} alt="" width={1200} loading="lazy" /><span><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z" /></svg>{t.usm.play}, {time}</span></a>
                   : <div class="play"><Image src={img} alt={title} width={1200} loading="lazy" /></div>}
                 <div><h4>{title}</h4><p>{text}</p><ul>{facts.map((x) => <li>{x}</li>)}</ul></div>
               </article>
@@ -155,7 +157,7 @@ const toolColor = (slug: string) => lines.find(([, , tech]) => tech.some(([s]) =
                 <h4>{name}</h4><p>{text}</p>
                 <ul>{facts.map((q) => <li>{q}</li>)}</ul>
                 {icon === 'chart' && <Image src={kmeans} alt={t.edu.plot} width={615} />}
-                <p class="soft">{stack}</p>{href && <a href={href} aria-label={`${see}: ${name}`}>{see}</a>}
+                <p class="soft">{stack}</p>{href && <a href={href} {...ev(`project-${href.split('/').pop()}`, `Miró el proyecto ${name}`)} aria-label={`${see}: ${name}`}>{see}</a>}
               </li>
             ))}
           </ul>
@@ -167,17 +169,18 @@ const toolColor = (slug: string) => lines.find(([, , tech]) => tech.some(([s]) =
           <span class="face"><Image src={perfil} alt={t.contact.photo} width={440} /></span>
           <div><h2>{t.contact.title}</h2><p>{t.contact.text}</p></div>
         </div>
-          <p class="mail" data-end><a href={`mailto:${email}`}>{email}</a></p>
+          <p class="mail" data-end><a href={`mailto:${email}`} {...ev('email', 'Tocó el email')}>{email}</a></p>
           <ul class="links">
-            <li><button type="button" data-copy={email} data-done={t.contact.copied}>{t.contact.copy}</button></li>
-            <li><a href={base + t.hero.cvFile} download><Icon name="cv" size={18} />{t.hero.cv}</a></li>
-            <li><a href="https://linkedin.com/in/mathp/"><Logo slug="linkedin" size={18} />LinkedIn</a></li>
-            <li><a href="https://github.com/MathiasPena/Portfolio"><Logo slug="github" size={18} />{t.code}</a></li>
+            <li><button type="button" {...ev('email-copy', 'Copió el email')} data-copy={email} data-done={t.contact.copied}>{t.contact.copy}</button></li>
+            <li><a href={base + t.hero.cvFile} {...ev(`cv-${lang}`, `Descargó el CV (${lang})`)} download><Icon name="cv" size={18} />{t.hero.cv}</a></li>
+            <li><a href="https://linkedin.com/in/mathp/" {...ev('linkedin', 'Fue a LinkedIn')}><Logo slug="linkedin" size={18} />LinkedIn</a></li>
+            <li><a href="https://github.com/MathiasPena/Portfolio" {...ev('github-portfolio', 'Miró el código del portfolio')}><Logo slug="github" size={18} />{t.code}</a></li>
           </ul>
           <span class="hide" role="status"></span>
           <p class="claude"><Logo slug="claude" size={18} />Built with Claude</p>
       </section>
     </main>
     <script>import '../scripts/map.ts';</script>
+    <script is:inline data-goatcounter="https://mathiaspena.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </body>
 </html>
