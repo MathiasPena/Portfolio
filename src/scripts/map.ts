@@ -73,7 +73,8 @@ const layout = () => {
       const o = 4 - i, X = box(techs[i]).l, y0 = turns[0].t + 40 + i * g, y1 = turns[1].t + 40 + o * g, y2 = turns[2].t + 40 + i * g, y3 = end - 2 * g + o * g;
       const out = 24 + o * g, inn = 24 + i * g, J = M[0] * jogs[i];
       l.x = X; l.jog = J;
-      route(l, [[X + 76, -10], [X + 76, J, 24], [X, J, 24], [X, y0, inn], [L(i), y0, out], [L(i), y1, out], [R(i), y1, inn], [R(i), y2, inn], [L(i), y2, out], [L(i), y3, out], [330, y3]]);
+      // la última baja derecha para dejarle lugar al cambio de idioma
+      route(l, [...(i < 4 ? [[X + 76, -10], [X + 76, J, 24], [X, J, 24]] : [[X, -10]]) as [number, number, number?][], [X, y0, inn], [L(i), y0, out], [L(i), y1, out], [R(i), y1, inn], [R(i), y2, inn], [L(i), y2, out], [L(i), y3, out], [330, y3]]);
       techs[i].querySelectorAll('svg').forEach((s) => { const b = box(s); twigs.push({ c: l.c, x: X, y: (b.t + b.b) / 2, to: b.l - 4 }); });
     });
     pill(330, end, big, 4 * g + big);
@@ -247,23 +248,25 @@ $('.go').addEventListener('click', (e) => {
   requestAnimationFrame(step);
 });
 /* ---------- sistemas, de costado ---------- */
-const sys = $('.systems'), items = [...sys.children] as HTMLElement[], fams = all('.families a'), [prev, next] = all('.move button') as HTMLButtonElement[];
-const slide = (left: number) => sys.scrollTo({ left, behavior: calm ? 'auto' : 'smooth' });
-const spot = (e: HTMLElement) => e.offsetLeft - items[0].offsetLeft;
-fams.forEach((a, f) => a.addEventListener('click', (e) => { e.preventDefault(); slide(spot(items.find((k) => +k.dataset.f! === f)!)); mark(f); }));
-[prev, next].forEach((b, i) => b.addEventListener('click', () => { const w = items[0].offsetWidth; slide((Math.round(sys.scrollLeft / w) + (i ? 1 : -1) * Math.max(1, Math.floor(sys.clientWidth / w))) * w); }));
-const mark = (f: number) => fams.forEach((a, i) => (i === f ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-const where = () => {
-  const end = sys.scrollWidth - sys.clientWidth - 2, X = sys.scrollLeft;
-  prev.disabled = X < 2; next.disabled = X >= end;
-};
-sys.addEventListener('scroll', where, { passive: true });
-sys.addEventListener('scrollend', () => {
-  // al final entran varias familias juntas: se respeta la que se eligió si está a la vista
-  const on = fams.findIndex((a) => a.hasAttribute('aria-current')), first = items.find((k) => spot(k) >= sys.scrollLeft - 20)!, atEnd = next.disabled;
-  const seen = items.some((k) => +k.dataset.f! === on && spot(k) >= sys.scrollLeft - 20);
-  if (!(atEnd && seen)) mark(atEnd ? +items.at(-1)!.dataset.f! : +first.dataset.f!);
-});
+for (const sys of all('.systems')) {
+  const items = [...sys.children] as HTMLElement[], head = sys.previousElementSibling!, fams = [...head.querySelectorAll<HTMLElement>('a')], [prev, next] = head.querySelectorAll<HTMLButtonElement>('.move button');
+  const slide = (left: number) => sys.scrollTo({ left, behavior: calm ? 'auto' : 'smooth' });
+  const spot = (e: HTMLElement) => e.offsetLeft - items[0].offsetLeft;
+  fams.forEach((a, f) => a.addEventListener('click', (e) => { e.preventDefault(); slide(spot(items.find((k) => +k.dataset.f! === f)!)); mark(f); }));
+  [prev, next].forEach((b, i) => b.addEventListener('click', () => { const w = items[0].offsetWidth; slide((Math.round(sys.scrollLeft / w) + (i ? 1 : -1) * Math.max(1, Math.floor(sys.clientWidth / w))) * w); }));
+  const mark = (f: number) => fams.forEach((a, i) => (i === f ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  const where = () => {
+    const end = sys.scrollWidth - sys.clientWidth - 2, X = sys.scrollLeft;
+    prev.disabled = X < 2; next.disabled = X >= end;
+  };
+  sys.addEventListener('scroll', where, { passive: true });
+  if (fams.length) sys.addEventListener('scrollend', () => {
+    // al final entran varias familias juntas: se respeta la que se eligió si está a la vista
+    const on = fams.findIndex((a) => a.hasAttribute('aria-current')), first = items.find((k) => spot(k) >= sys.scrollLeft - 20)!, atEnd = next.disabled;
+    const seen = items.some((k) => +k.dataset.f! === on && spot(k) >= sys.scrollLeft - 20);
+    if (!(atEnd && seen)) mark(atEnd ? +items.at(-1)!.dataset.f! : +first.dataset.f!);
+  });
+}
 
 /* ---------- proyecto final, de costado ---------- */
 const stops = $('.stops'), track = $('.track'), links = all('.stops a');

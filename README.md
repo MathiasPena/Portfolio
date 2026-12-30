@@ -1,18 +1,38 @@
-# Portfolio de Mathias Pena
+# Mathias Pena, portfolio
 
-Sitio estático en inglés (`/`) y español (`/es/`), hecho con [Astro](https://astro.build) y TypeScript.
-Publicado en https://mathiaspena.github.io/Portfolio/
+**[mathiaspena.github.io/Portfolio](https://mathiaspena.github.io/Portfolio/)** in English, and [in Spanish](https://mathiaspena.github.io/Portfolio/es/).
 
-- `src/i18n/content.ts`: todos los textos. Es el único archivo a tocar para actualizar el contenido.
-- `src/components/`: la página, los logos (de simple-icons, dibujados al compilar) y los íconos propios.
-- `src/scripts/map.ts`: el fondo (las cinco líneas, la membrana y las cañerías) y los recorridos de costado. Las líneas se calculan midiendo el HTML y quedan quietas si el sistema pide menos movimiento.
-- `public/`: CV en PDF (sin teléfono) y los videos del proyecto final, que se bajan recién al darles play.
+![Home page: five colored lines, one per area, going down into the page](docs/home.png)
+
+The site is drawn like a subway map. Each line is an area I work in (backend, data, cloud, frontend and AI), and it runs through the whole page, stopping at the jobs, systems and studies where I used it.
+
+![Systems section: each system is a station on a line](docs/work.png)
+
+## How it works
+
+- **The map is measured, not drawn by hand.** `src/scripts/map.ts` reads the position of the HTML and routes the lines on a canvas, so they follow the content at any width and in both languages.
+- **It loads light.** The page is static, and the project videos are only downloaded when someone plays them.
+- **It works without the extras.** Without JavaScript all the content is still there, and the animation stops if the system asks for reduced motion.
+
+Built with [Astro](https://astro.build), TypeScript and plain CSS, with no UI framework. Logos come from [Simple Icons](https://simpleicons.org), and Grok's from [Lobe Icons](https://github.com/lobehub/lobe-icons).
+
+## Run it
+
+Needs Node.js 22.12 or later.
 
 ```bash
 npm install
-npm run dev      # desarrollo
-npm run check    # tipos
-npm run build    # genera dist/
+npm run dev      # local server
+npm run check    # type check
+npm run build    # static site in dist/
 ```
 
-Cada push a `main` publica con GitHub Actions. En Settings > Pages, la fuente tiene que ser "GitHub Actions".
+| Path | What is there |
+|---|---|
+| `src/i18n/content.ts` | All the text, in both languages |
+| `src/components/` | The page, the logos and the icons |
+| `src/scripts/map.ts` | The lines, the background and the horizontal sections |
+| `src/styles/global.css` | All the styles |
+| `public/` | CVs and project videos |
+
+Every push to `main` is published to GitHub Pages by `.github/workflows/deploy.yml`. The Pages source has to be set to "GitHub Actions".

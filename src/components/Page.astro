@@ -5,6 +5,7 @@ import '../styles/global.css';
 import { Image, getImage } from 'astro:assets';
 import perfil from '../assets/perfil.jpg';
 import poster from '../assets/usm-asistente.png';
+import kmeans from '../assets/kmeans.png';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { content, lines, usmTools, type Lang } from '../i18n/content';
@@ -21,7 +22,7 @@ const [GREEN, AMBER, RED, BLUE, PURPLE] = lines.map(([, c]) => c);
 const stepColors = [GREEN, AMBER, RED, BLUE, PURPLE, GREEN];
 const stopColors = [GREEN, AMBER, PURPLE, PURPLE, RED, GREEN, BLUE];
 const courseColors = [RED, RED, RED, GREEN, GREEN, AMBER, BLUE];
-const sides = [['back', GREEN], ['box', BLUE], ['chart', PURPLE], ['phone', AMBER]];
+const sideColors = [GREEN, PURPLE, RED, BLUE, AMBER];
 const toolColor = (slug: string) => lines.find(([, , tech]) => tech.some(([s]) => s === slug))?.[1] ?? (slug === 'scikitlearn' ? PURPLE : GREEN);
 ---
 <!doctype html>
@@ -48,6 +49,11 @@ const toolColor = (slug: string) => lines.find(([, , tech]) => tech.some(([s]) =
     <div class="sky" aria-hidden="true"><canvas id="map"></canvas></div>
     <main>
       <section id="home" class="cols">
+        <nav class="lang" aria-label={t.langs}>
+          {(['en', 'es'] as const).map((l) => l === lang
+            ? <span aria-current="true">{l.toUpperCase()}</span>
+            : <a href={base + t.other.path} hreflang={l} lang={l} title={t.other.label} aria-label={`${l.toUpperCase()}, ${t.other.label}`}>{l.toUpperCase()}</a>)}
+        </nav>
         <div class="intro">
           <h1>Mathias Pena</h1>
           <p class="role">{t.hero.role}</p>
@@ -58,7 +64,6 @@ const toolColor = (slug: string) => lines.find(([, , tech]) => tech.some(([s]) =
             <li><a href={`mailto:${email}`}><Icon name="kind3" size={18} />Email</a></li>
             <li><a href="https://linkedin.com/in/mathp/"><Logo slug="linkedin" size={18} />LinkedIn</a></li>
             <li><a href="https://github.com/MathiasPena"><Logo slug="github" size={18} />GitHub</a></li>
-            <li><a href={base + t.other.path} hreflang={t.other.lang} lang={t.other.lang}>{t.other.label}</a></li>
           </ul>
           <a class="go" href="#work">{t.hero.go}</a>
         </div>
@@ -139,16 +144,29 @@ const toolColor = (slug: string) => lines.find(([, , tech]) => tech.some(([s]) =
           ))}
           <h3 class="sub">{t.edu.coursesTitle}</h3>
           <ul class="courses">{t.edu.courses.map(([slug, by, name], i) => <li style={`--c:${courseColors[i]}`}><Logo slug={slug} size={26} /><div><strong>{name}</strong><span>{by}</span></div></li>)}</ul>
-          <h3 class="sub">{t.edu.sideTitle}</h3>
-          <ul class="side">{t.edu.side.map(([name, text, stack, href], i) => <li style={`--c:${sides[i][1]}`}><span class="stop"><Icon name={sides[i][0]} size={26} /></span><div><a href={href}>{name}</a><p>{text}</p><span class="soft">{stack}</span></div></li>)}</ul>
+          <div class="families">
+            <h3 class="sub">{t.edu.sideTitle}</h3>
+            <div class="move">{t.work.move.map((name, i) => <button type="button" aria-label={name} disabled={i === 0}><Icon name={i ? 'next' : 'prev'} size={22} /></button>)}</div>
+          </div>
+          <ul class="systems" tabindex="0" aria-label={t.edu.sideTitle}>
+            {t.edu.side.map(([icon, name, text, facts, stack, see, href], i) => (
+              <li style={`--c:${sideColors[i]}`}>
+                <span class="stop"><Icon name={icon} size={26} /></span>
+                <h4>{name}</h4><p>{text}</p>
+                <ul>{facts.map((q) => <li>{q}</li>)}</ul>
+                {icon === 'chart' && <Image src={kmeans} alt={t.edu.plot} width={615} />}
+                <p class="soft">{stack}</p>{href && <a href={href} aria-label={`${see}: ${name}`}>{see}</a>}
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
 
       <section id="contact" class="left">
-        <Image src={perfil} alt={t.contact.photo} width={440} />
-        <div>
-          <h2>{t.contact.title}</h2>
-          <p>{t.contact.text}</p>
+        <div class="who">
+          <span class="face"><Image src={perfil} alt={t.contact.photo} width={440} /></span>
+          <div><h2>{t.contact.title}</h2><p>{t.contact.text}</p></div>
+        </div>
           <p class="mail" data-end><a href={`mailto:${email}`}>{email}</a></p>
           <ul class="links">
             <li><button type="button" data-copy={email} data-done={t.contact.copied}>{t.contact.copy}</button></li>
@@ -157,7 +175,7 @@ const toolColor = (slug: string) => lines.find(([, , tech]) => tech.some(([s]) =
             <li><a href="https://github.com/MathiasPena/Portfolio"><Logo slug="github" size={18} />{t.code}</a></li>
           </ul>
           <span class="hide" role="status"></span>
-        </div>
+          <p class="claude"><Logo slug="claude" size={18} />Built with Claude</p>
       </section>
     </main>
     <script>import '../scripts/map.ts';</script>

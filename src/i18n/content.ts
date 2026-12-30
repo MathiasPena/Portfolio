@@ -12,6 +12,7 @@ const es = {
   title: 'Mathias Pena, Software Engineer',
   description: 'Software Engineer en Uruguay, trabajo remoto. Java, Spring Boot, React, Next.js, cloud e inteligencia artificial aplicada a software de negocio.',
   skip: 'Ir al contenido',
+  langs: 'Idioma',
   other: { label: 'English', lang: 'en', path: '' },
   hero: {
     role: 'Software Engineer',
@@ -27,7 +28,7 @@ const es = {
       ['Datos', 'Modelado, migraciones y consultas, y procesos que corren en segundo plano.'],
       ['Cloud', 'Despliegues automáticos, calidad de código y monitoreo de lo publicado.'],
       ['Frontend', 'Portales y paneles para usar todos los días, en la computadora y en el celular.'],
-      ['IA', 'Asistentes integrados en los sistemas, que trabajan con sus datos.'],
+      ['IA', 'Asistentes integrados en los sistemas con las APIs de los principales modelos, y agentes de código en el desarrollo de todos los días.'],
     ],
   },
   work: {
@@ -92,13 +93,16 @@ const es = {
     ],
     coursesTitle: 'Cursos y certificados',
     courses: [['amazonaws', 'AWS Academy', 'Cloud Foundations'], ['googlecloud', 'Google Cloud', 'Computing Foundations'], ['microsoftazure', 'Microsoft Azure', 'Fundamentos'], ['kubernetes', 'Linux Foundation', 'Introducción a Kubernetes'], ['jenkins', 'Linux Foundation', 'Introducción a Jenkins'], ['ibm', 'IBM', 'Python for Data Science'], ['cisco', 'Cisco', 'Tres cursos de CCNA y Cybersecurity Essentials']],
-    sideTitle: 'Proyectos de estudio',
+    sideTitle: 'Proyectos de estudio y personales',
     side: [
-      ['Bingo en tiempo real', 'Partidas en vivo con WebSockets y sesiones con JWT.', 'Java, Spring Boot, MongoDB', 'https://github.com/MathiasPena/Bingo-Backend'],
-      ['Tienda online', 'Productos, carrito, usuarios y roles.', 'Java, Spring Boot, JavaScript', 'https://github.com/MathiasPena/StoreApp'],
-      ['Agrupamiento de programas de TV', 'Limpieza de datos y K-Means, con los grupos validados por métricas.', 'Python, scikit-learn, Pandas', 'https://github.com/MathiasPena/machine-learning-proyects/tree/main/K-Means'],
-      ['App móvil para la universidad', 'Aplicación Android de un proyecto de la carrera.', 'Kotlin', 'https://github.com/MathiasPena/pft-mobile'],
-    ],
+      ['card', 'Gestión académica, web y Android', 'Proyecto final de la tecnicatura, en equipo: usuarios, eventos y reclamos de la secretaría.', ['Permisos según el rol', 'App Android conectada por API', 'Base de datos aparte para reportes'], 'Java EE, Kotlin, Oracle', 'Ver la app en GitHub', 'https://github.com/MathiasPena/pft-mobile'],
+      ['chart', 'Cinco trabajos de machine learning', 'Desde limpiar los datos hasta comparar modelos.', ['Grupos de programas de TV', 'Demanda de bicicletas y precios de viviendas', 'Notas escolares y casos de hepatitis'], 'Python, scikit-learn, Pandas', 'Ver en GitHub', 'https://github.com/MathiasPena/machine-learning-proyects'],
+      ['node', 'Bingo en tiempo real', 'Varias personas juegan la misma partida desde el navegador.', ['Sorteo de bolillas en vivo', 'Un cartón al azar para cada jugador', 'Control del cartón ganador'], 'Java, Spring Boot, WebSockets, MongoDB', 'Ver en GitHub', 'https://github.com/MathiasPena/Bingo-Backend'],
+      ['box', 'Tienda online', 'Catálogo con un panel para administrarlo.', ['Alta y edición de productos y usuarios', 'Permisos de administrador y de cliente', 'Sesiones con JWT'], 'Java, Spring Boot, PostgreSQL', 'Ver en GitHub', 'https://github.com/MathiasPena/StoreApp'],
+      ['screen', 'Dev Dashboard', 'Un panel propio, de uso diario, para levantar proyectos en la computadora.', ['Detecta cada proyecto y cómo arrancarlo', 'Un puerto distinto para cada base de datos', 'Registros en vivo'], 'Node.js, Docker, WebSockets', '', ''],
+    ] as [string, string, string, string[], string, string, string][],
+    plot: 'Gráfico de puntos del trabajo de programas de TV, con cada grupo en un color',
+
   },
   contact: { title: 'Hablemos', text: 'Escribime por un puesto, un proyecto o para preguntarme cómo hice algo de lo que viste.', copy: 'Copiar email', copied: 'Email copiado', photo: 'Retrato de Mathias Pena' },
   code: 'Código de este sitio',
@@ -108,6 +112,7 @@ const en: typeof es = {
   title: 'Mathias Pena, Software Engineer',
   description: 'Software Engineer in Uruguay, working remotely. Java, Spring Boot, React, Next.js, cloud and AI applied to business software.',
   skip: 'Skip to content',
+  langs: 'Language',
   other: { label: 'Español', lang: 'es', path: 'es/' },
   hero: {
     role: 'Software Engineer',
@@ -123,7 +128,7 @@ const en: typeof es = {
       ['Data', 'Modeling, migrations and queries, and jobs that run in the background.'],
       ['Cloud', 'Automated deployments, code quality and monitoring of what is live.'],
       ['Frontend', 'Portals and dashboards for everyday use, on desktop and on mobile.'],
-      ['AI', 'Assistants built into the systems, working with their data.'],
+      ['AI', 'Assistants built into the systems through the APIs of the main models, and coding agents in everyday development.'],
     ],
   },
   work: {
@@ -188,13 +193,16 @@ const en: typeof es = {
     ],
     coursesTitle: 'Courses and certificates',
     courses: [['amazonaws', 'AWS Academy', 'Cloud Foundations'], ['googlecloud', 'Google Cloud', 'Computing Foundations'], ['microsoftazure', 'Microsoft Azure', 'Fundamentals'], ['kubernetes', 'Linux Foundation', 'Introduction to Kubernetes'], ['jenkins', 'Linux Foundation', 'Introduction to Jenkins'], ['ibm', 'IBM', 'Python for Data Science'], ['cisco', 'Cisco', 'Three CCNA courses and Cybersecurity Essentials']],
-    sideTitle: 'Study projects',
+    sideTitle: 'Study and personal projects',
     side: [
-      ['Real-time bingo', 'Live games over WebSockets, with JWT sessions.', 'Java, Spring Boot, MongoDB', es.edu.side[0][3]],
-      ['Online store', 'Products, cart, users and roles.', 'Java, Spring Boot, JavaScript', es.edu.side[1][3]],
-      ['Clustering TV shows', 'Data cleaning and K-Means, with the groups validated by metrics.', 'Python, scikit-learn, Pandas', es.edu.side[2][3]],
-      ['University mobile app', 'Android app for a course project.', 'Kotlin', es.edu.side[3][3]],
-    ],
+      ['card', 'Academic management, web and Android', 'Final project of my technical degree, built as a team: users, events and claims for the registrar.', ['Permissions based on role', 'Android app connected through an API', 'Separate database for reports'], 'Java EE, Kotlin, Oracle', 'See the app on GitHub', es.edu.side[0][6]],
+      ['chart', 'Five machine learning studies', 'From cleaning the data to comparing models.', ['Groups of TV shows', 'Bike demand and house prices', 'School grades and hepatitis cases'], 'Python, scikit-learn, Pandas', 'See it on GitHub', es.edu.side[1][6]],
+      ['node', 'Real-time bingo', 'Several people play the same game from the browser.', ['Balls drawn live', 'A random card for each player', 'Winning card check'], 'Java, Spring Boot, WebSockets, MongoDB', 'See it on GitHub', es.edu.side[2][6]],
+      ['box', 'Online store', 'A catalog with a panel to manage it.', ['Add and edit products and users', 'Admin and customer permissions', 'JWT sessions'], 'Java, Spring Boot, PostgreSQL', 'See it on GitHub', es.edu.side[3][6]],
+      ['screen', 'Dev Dashboard', 'A panel of my own, in daily use, to run projects on my computer.', ['Detects each project and how to start it', 'A different port for each database', 'Live logs'], 'Node.js, Docker, WebSockets', '', ''],
+    ] as [string, string, string, string[], string, string, string][],
+    plot: 'Scatter plot from the TV shows study, with each group in its own color',
+
   },
   contact: { title: "Let's talk", text: 'Write to me about a job, a project, or to ask how I built something you saw here.', copy: 'Copy email', copied: 'Email copied', photo: 'Portrait of Mathias Pena' },
   code: 'Source code of this site',
@@ -208,6 +216,6 @@ export const lines: [string, string, [string, string][]][] = [
   ['data', '#f2a900', [['postgresql', 'PostgreSQL'], ['mysql', 'MySQL'], ['oracle', 'Oracle'], ['redis', 'Redis'], ['prisma', 'Prisma']]],
   ['ops', '#f0303c', [['docker', 'Docker'], ['linux', 'Linux'], ['kubernetes', 'Kubernetes'], ['amazonaws', 'AWS'], ['googlecloud', 'Google Cloud'], ['githubactions', 'CI/CD'], ['sonarqube', 'SonarQube'], ['grafana', 'Grafana'], ['newrelic', 'New Relic']]],
   ['front', '#1e88ff', [['typescript', 'TypeScript'], ['react', 'React'], ['nextdotjs', 'Next.js'], ['tailwindcss', 'Tailwind']]],
-  ['ai', '#a855d8', [['openai', 'OpenAI API'], ['', 'MCP'], ['', 'LangChain']]],
+  ['ai', '#a855d8', [['claude', 'Claude'], ['openai', 'OpenAI'], ['googlegemini', 'Gemini'], ['grok', 'Grok'], ['cursor', 'Cursor'], ['modelcontextprotocol', 'MCP'], ['langchain', 'LangChain']]],
 ];
 export const usmTools = [['react', 'React'], ['typescript', 'TypeScript'], ['springboot', 'Spring Boot'], ['postgresql', 'PostgreSQL'], ['redis', 'Redis'], ['python', 'Python'], ['fastapi', 'FastAPI'], ['scikitlearn', 'scikit-learn'], ['moodle', 'Moodle'], ['googlecalendar', 'Google Calendar'], ['docker', 'Docker'], ['newrelic', 'New Relic']];
