@@ -1,0 +1,8 @@
+---
+import * as icons from 'simple-icons';
+import type { SimpleIcon } from 'simple-icons';
+const { slug, size = 22 } = Astro.props as { slug: string; size?: number };
+const icon = (Object.values(icons) as SimpleIcon[]).find((i) => i.slug === slug);
+if (!icon) throw new Error(`No existe el logo ${slug}`);
+---
+<svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true"><path d={icon.path} /></svg>
